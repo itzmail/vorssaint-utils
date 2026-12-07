@@ -26,7 +26,7 @@ export BRAND APPLY
 # path this fork never shipped, so its names must stay exactly as upstream's.
 swift_files=("${(@f)$(find Sources -name '*.swift' ! -name 'BundleMigration.swift')}")
 strings_files=("${(@f)$(find Resources -name 'InfoPlist.strings')}")
-plist_files=(Resources/Info.plist)
+plist_files=(Resources/Info.plist Resources/FinderNewFileExtension/Info.plist)
 
 perl -i.rebrand-bak -ne '
     BEGIN { our $in_block = 0; our $count = 0; }
@@ -34,7 +34,7 @@ perl -i.rebrand-bak -ne '
     my $line = $_;
     # The release boilerplate line matches the upstream GitHub release text
     # and must stay verbatim.
-    my $is_comment = $line =~ m{^\s*//} || $line =~ /Signed with an Apple Developer ID/;
+    my $is_comment = $line =~ m{^\s*//} || $line =~ /Signed with an Apple Developer ID|AppInfo\.upstreamURL/;
     my $triples = () = $line =~ /"""/g;
     my $starts_in_block = $in_block;
     if (!$is_comment) {

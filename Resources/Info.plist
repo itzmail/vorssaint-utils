@@ -41,13 +41,24 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>3.4.5</string>
+	<string>3.4.6</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>com.itzmail.solvane.finder-new-file</string>
+			<key>CFBundleURLSchemes</key>
+			<array><string>solvane-new-file</string></array>
+		</dict>
+	</array>
 	<key>CFBundleVersion</key>
-	<string>107</string>
+	<string>108</string>
+	<key>SolvaneRevision</key>
+	<string>1</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>
@@ -84,6 +95,17 @@
 	<true/>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 itzmail. Based on Vorssaint, © 2026 Vorssaint, GPL-3.0.</string>
+	<key>UTExportedTypeDeclarations</key>
+	<array>
+		<dict>
+			<key>UTTypeIdentifier</key>
+			<string>com.itzmail.solvane.finder-new-file.reorder</string>
+			<key>UTTypeConformsTo</key>
+			<array>
+				<string>public.data</string>
+			</array>
+		</dict>
+	</array>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
 </dict>

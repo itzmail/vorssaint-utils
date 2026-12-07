@@ -30,6 +30,14 @@ enum AppInfo {
         Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "dev"
     }
 
+    /// The Solvane release shown to people: `version` plus the fork revision,
+    /// e.g. 3.4.6.1. Version comparisons and release notes keep using `version`.
+    static var displayVersion: String {
+        guard let revision = Bundle.main.object(forInfoDictionaryKey: "SolvaneRevision") as? String
+        else { return version }
+        return "\(version).\(revision)"
+    }
+
     /// True for the local "Vorssaint (Developer)" build (bundle id ends in `.dev`).
     /// It is never published and never auto-updates; all work is tested here first.
     static var isDeveloperBuild: Bool {

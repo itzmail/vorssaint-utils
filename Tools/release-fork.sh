@@ -26,6 +26,10 @@ VERSION="$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' Resour
 TAG="$VERSION.$N"
 DMG="dist/Solvane-$VERSION.dmg"
 
+# The About screen shows <version>.<SolvaneRevision>; it must match the tag.
+REVISION="$(/usr/libexec/PlistBuddy -c 'Print :SolvaneRevision' Resources/Info.plist)"
+[[ "$REVISION" == "$N" ]] || { echo "✗ set SolvaneRevision to $N in Resources/Info.plist (now $REVISION)" >&2; exit 1; }
+
 if gh release view "$TAG" --repo "$FORK_REPO" >/dev/null 2>&1; then
     echo "✗ release $TAG already exists" >&2; exit 1
 fi

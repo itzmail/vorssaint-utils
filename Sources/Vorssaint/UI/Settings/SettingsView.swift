@@ -53,6 +53,7 @@ private final class SettingsDirectoryCache {
 /// Settings window with named tools in the sidebar. The detail keeps each
 /// tool's existing settings and section anchor.
 struct SettingsView: View {
+    @State private var mediaHost = MediaWorkspaceHost()
     @ObservedObject private var l10n = L10n.shared
     @ObservedObject private var router = SettingsRouter.shared
     @ObservedObject private var features = FeatureRuntime.shared
@@ -610,7 +611,7 @@ struct SettingsView: View {
         case .cleaner: CleanerSettings()
         case .homebrew: HomebrewSettings()
         case .appUpdates: AppUpdatesSettings()
-        case .media: MediaSettings()
+        case .media: MediaSettings(host: mediaHost)
         case .clipboard: ClipboardSettings()
         case .quickTools: QuickToolsSettings()
         case .screenshot: ScreenCaptureSettings()
@@ -755,7 +756,7 @@ struct AboutSettings: View {
                 Text(AppInfo.name)
                     .font(.title2.bold())
                 HStack(spacing: 6) {
-                    Text("\(l10n.s.versionPrefix) \(AppInfo.version)")
+                    Text("\(l10n.s.versionPrefix) \(AppInfo.displayVersion)")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     if AppInfo.isBeta {
