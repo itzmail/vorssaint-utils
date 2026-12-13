@@ -58,7 +58,7 @@
 	<key>CFBundleVersion</key>
 	<string>108</string>
 	<key>SolvaneRevision</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSApplicationCategoryType</key>
 	<string>public.app-category.utilities</string>
 	<key>LSMinimumSystemVersion</key>

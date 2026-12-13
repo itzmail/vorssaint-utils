@@ -20,6 +20,7 @@ enum AppInfo {
     static let sharingEndpoint = URL(string: "https://sharing.invalid")!
     /// The project this fork is built from. Shown in About as required credit.
     static let upstreamURL = URL(string: "https://github.com/vorssaint/vorssaint-utils")!
+    static let upstreamName = "Vorssaint" // the project at AppInfo.upstreamURL
     static let coffeeURL = URL(string: "https://buymeacoffee.com/vorssaint")!
     static let discordURL = URL(string: "https://discord.gg/M6BwWH4BJp")!
     static let socialURL = URL(string: "https://x.com/vorssaint")!

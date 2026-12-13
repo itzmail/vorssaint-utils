@@ -70,6 +70,7 @@ struct MenuPanelView: View {
     var notchSize: CGSize? = nil
     @ObservedObject private var l10n = L10n.shared
     @ObservedObject private var updates = UpdateService.shared
+    @ObservedObject private var upstream = UpstreamReleaseService.shared
     @ObservedObject private var panelFocus = MenuPanelFocus.shared
     @ObservedObject private var features = FeatureRuntime.shared
     @Environment(\.colorScheme) private var colorScheme
@@ -134,7 +135,7 @@ struct MenuPanelView: View {
             syncMonitorSampling()
         }
         .onChange(of: updates.state) { _, state in
-            if !state.showsMenuPanelBanner {
+            if !state.showsMenuPanelBanner && upstream.release == nil {
                 updateBannerHeight = 0
             }
         }
@@ -285,7 +286,7 @@ struct MenuPanelView: View {
     }
 
     private var navigableChromeHeight: CGFloat {
-        let bannerHeight = updates.state.showsMenuPanelBanner
+        let bannerHeight = updates.state.showsMenuPanelBanner || upstream.release != nil
             ? (max(updateBannerHeight, 48) + 12)
             : 0
         return 180 + bannerHeight
@@ -2643,6 +2644,61 @@ private extension UpdateService.State {
     }
 }
 
+// MARK: - Upstream release banner
+
+/// Says that the project this fork is built from has a newer release, to be
+/// merged by hand. Shows nothing otherwise.
+private struct UpstreamReleaseBanner: View {
+    @ObservedObject private var l10n = L10n.shared
+    @ObservedObject private var upstream = UpstreamReleaseService.shared
+
+    var body: some View {
+        if let release = upstream.release {
+            let strings = FeatureStrings.upstreamRelease(l10n.language)
+            HStack(spacing: 9) {
+                Button {
+                    NSWorkspace.shared.open(release.pageURL)
+                } label: {
+                    HStack(spacing: 9) {
+                        Image(systemName: "shippingbox.fill")
+                            .font(.system(size: 15))
+                        VStack(alignment: .leading, spacing: 1) {
+                            Text(String(format: strings.title, AppInfo.upstreamName, release.version))
+                                .font(.system(size: 12, weight: .semibold))
+                                .lineLimit(1)
+                                .minimumScaleFactor(0.85)
+                            Text(strings.action)
+                                .font(.system(size: 10.5))
+                                .opacity(0.85)
+                        }
+                        Spacer()
+                    }
+                    .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                Button {
+                    upstream.dismiss()
+                } label: {
+                    Image(systemName: "xmark")
+                        .font(.system(size: 10, weight: .bold))
+                        .frame(width: 24, height: 24)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .help(strings.dismiss)
+                .accessibilityLabel(strings.dismiss)
+            }
+            .foregroundStyle(.white)
+            .padding(.horizontal, 12)
+            .padding(.vertical, 9)
+            .background(
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .fill(Color.accentColor)
+            )
+        }
+    }
+}
+
 // MARK: - Update banner
 
 /// Discreet "update available" row shown above everything when a newer release
@@ -2696,7 +2752,7 @@ struct UpdateBanner: View {
         case .installing:
             progressRow(l10n.s.updateInstalling)
         default:
-            EmptyView()
+            UpstreamReleaseBanner()
         }
     }
 

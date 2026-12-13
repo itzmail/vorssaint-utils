@@ -153,6 +153,7 @@ struct MetricsTests {
             ("antigravity-usage", { AntigravityUsageTests.run(suite) }),
             ("commandcode-usage", { CommandCodeUsageTests.run(suite) }),
             ("mole", { MoleSupportTests.run(suite) }),
+            ("upstream-release", { UpstreamReleaseTests.run(suite) }),
             ("prayer", {
                 PrayerEngineTests.run(suite)
                 PrayerServiceTests.run(suite)

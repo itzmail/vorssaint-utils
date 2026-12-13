@@ -15,6 +15,8 @@ Not affiliated with or endorsed by the original authors.
 - Antigravity usage in the AI agent usage panel.
 - Prayer times for Kemenag RI locations plus Makkah, Madinah and Jeddah, with an
   optional adhan (data and audio credits in `Resources/Prayer/NOTICE.txt`).
+- A menu bar panel notice when Vorssaint publishes a new release (asks the
+  GitHub API once a day).
 
 ## Rebrand (November 2026)
 
