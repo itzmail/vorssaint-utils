@@ -45,6 +45,12 @@ extension FeatureStrings {
             title: "%1$@ %2$@ 已推出", action: "查看版本說明", dismiss: "隱藏")
         case .zhHK: return UpstreamReleaseStrings(
             title: "%1$@ %2$@ 已推出", action: "查看版本說明", dismiss: "隱藏")
+        case .nl: return UpstreamReleaseStrings(
+            title: "%1$@ %2$@ is uit", action: "Bekijk release-opmerkingen", dismiss: "Verberg")
+        case .cs: return UpstreamReleaseStrings(
+            title: "Vyšel %1$@ %2$@", action: "Zobrazit poznámky k vydání", dismiss: "Skrýt")
+        case .ca: return UpstreamReleaseStrings(
+            title: "Ja ha sortit %1$@ %2$@", action: "Mostra les notes de la versió", dismiss: "Amaga")
         }
     }
 }

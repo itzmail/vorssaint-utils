@@ -303,10 +303,11 @@ enum CommandCodeUsageTests {
             let reader = CommandCodeReader()
             var state = AgentLogState()
             let now = Date()
+            let nowISO = ISO8601DateFormatter().string(from: now)
 
             let sess = sessionLine(id: "agg-sess", cwd: "/Users/dev/repos/my-service")
-            let user = userMessage(text: "Do task", id: "u-agg")
-            let asst = assistantMessage(id: "a-agg", model: "deepseek/deepseek-v4-flash", costUsd: 0.010)
+            let user = userMessage(text: "Do task", id: "u-agg", time: nowISO)
+            let asst = assistantMessage(id: "a-agg", time: nowISO, model: "deepseek/deepseek-v4-flash", costUsd: 0.010)
 
             var entries: [AgentLogEntry] = []
             for line in [sess, user, asst] {
